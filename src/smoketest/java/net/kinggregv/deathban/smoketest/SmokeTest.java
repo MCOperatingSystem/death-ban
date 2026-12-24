@@ -58,6 +58,16 @@ public final class SmokeTest implements ModInitializer {
 			boolean secret = FabricLoader.getInstance().isModLoaded("invisiblekiller");
 			t.check(why.equals(secret ? "Alex died" : "Alex was slain by Killer"), "ban reason: " + why);
 		});
+		if (FabricLoader.getInstance().isModLoaded("carpet")) {
+			t.step(1, s -> t.command(null, "player Bot spawn at 0 -50 0 facing 0 0 in minecraft:overworld in survival"));
+			t.step(100, s -> {
+				var bot = s.getPlayerList().getPlayerByName("Bot");
+				t.check(bot != null, "Carpet's bot didn't spawn");
+				t.check(bot.hurtServer(bot.level(), bot.damageSources().lava(), 1000), "Bot wasn't hurt");
+			});
+			t.step(3, s -> t.check(s.getPlayerList().getBans().getEntries().stream()
+					.anyMatch(ban -> ban.getReasonMessage().getString().startsWith("Bot tried to swim in lava")), "the bot's player should be banned"));
+		}
 		t.start();
 	}
 }
