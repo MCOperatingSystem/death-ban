@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "deathban",
+	"version": "${version}",
+	"name": "Death Ban",
+	"description": "Hardcore for servers: when you die, you get banned. Server only, players need no mod.",
+	"authors": ["Kinggregv2"],
+	"contact": {
+		"sources": "https://github.com/MCOperatingSystem/death-ban"
+	},
+	"license": "GPL-3.0-or-later",
+	"environment": "server",
+	"entrypoints": {
+		"main": ["net.kinggregv.deathban.DeathBan"]
+	},
+	"mixins": ["deathban.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	}
+}

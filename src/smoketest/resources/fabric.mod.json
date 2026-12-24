@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "deathban_smoketest",
+	"version": "1.0.0",
+	"environment": "server",
+	"entrypoints": {
+		"main": ["net.kinggregv.deathban.smoketest.SmokeTest"]
+	}
+}
